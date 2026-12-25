@@ -100,11 +100,11 @@ void Drevo::udalit(float znachenie) {
     }
     else {
         if (golova->menshee == nullptr) {
-            Node* temp = golova->bolshee;
+            Node* cur = golova->bolshee;
             delete golova;
         }
         if (golova->bolshee == nullptr) {
-            Node* temp = golova->menshee;
+            Node* cur = golova->menshee;
             delete golova;
         }
         else {
@@ -116,15 +116,6 @@ void Drevo::udalit(float znachenie) {
             golova->bolshee = del(golova->bolshee, cur->znach);
         }
     }
-    //
-    // Node *tekuschiy = golova;
-    // while (true) {
-    //     if (tekuschiy->znach > znachenie) {
-    //         tekuschiy = tekuschiy->menshee;
-    //     } else if (tekuschiy->znach < znachenie) {
-    //         tekuschiy = tekuschiy->bolshee;
-    //     }
-    // }
 }
 
 void Drevo::print(ostream& x) {
@@ -194,6 +185,24 @@ int Drevo::naity(float znachenie) {
         }
     }
     return -1;
+}
+
+Drevo::Drevo(Drevo&& other) noexcept {
+    this->golova = other.golova;
+    other.golova = nullptr;
+}
+
+Drevo::Drevo(const Drevo& other) {
+    this->golova = copyNode(other.golova);
+}
+
+Node* Drevo::copyNode(Node* n) {
+    if (n == nullptr) return nullptr;
+    Node* a = new Node;
+    a->znach = n->znach;
+    a->menshee = copyNode(n->menshee);
+    a->bolshee = copyNode(n->bolshee);
+    return a;
 }
 
 ostream& operator<< (std::ostream& out, Drevo& drevo) {
